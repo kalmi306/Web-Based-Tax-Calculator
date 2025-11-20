@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Web Based Tax Calculator</title>
+    <link rel="stylesheet" href="assets/style.css" />
+  </head>
+
+  <body>
+    <div class="container">
+      <header class="header">
+        <h1>Web Based Tax Calculator</h1>
+        <nav class="nav" aria-label="Main navigation">
+          <button class="tab active" data-target="withholding">
+            Withholding Tax
+          </button>
+          <button class="tab" data-target="payable">Payable (Monthly)</button>
+          <button class="tab" data-target="income">Income (Annual)</button>
+          <button class="tab" data-target="sscl">SSCL Tax</button>
+          <button class="tab" data-target="leasing">Leasing</button>
+          <button class="tab" id="clearAllBtn">Clear / Reset</button>
+        </nav>
+      </header>
+
+      <main class="grid">
+        <section
+          id="withholding"
+          class="card section active"
+          aria-labelledby="withholdingTitle"
+        >
+          <h2 id="withholdingTitle">Withholding Tax</h2>
+          <form
+            id="withholdingForm"
+            onsubmit="event.preventDefault(); calculateWithholding();"
+          >
+            <label for="withholdType">Select tax type</label>
+            <select id="withholdType" required>
+              <option value="rent">Rent Tax</option>
+              <option value="bank">Bank Interest</option>
+              <option value="dividend">Dividend</option>
+            </select>
+
+            <label for="withholdAmount">Amount (Rs.)</label>
+            <input
+              id="withholdAmount"
+              type="number"
+              step="0.01"
+              min="0"
+              placeholder="Enter amount"
+            />
+
+            <div id="withholdError" class="error" aria-live="polite"></div>
+
+            <div class="actions">
+              <button class="btn primary" type="submit">Calculate</button>
+              <button
+                type="button"
+                class="btn ghost"
+                onclick="clearWithholding()"
+              >
+                Reset
+              </button>
+            </div>
+
+            <div id="withholdResult" class="result" style="display: none"></div>
+          </form>
+        </section>
+
+        <section
+          id="payable"
+          class="card section"
+          aria-labelledby="payableTitle"
+        >
+          <h2 id="payableTitle">Payable Tax (Monthly Salary)</h2>
+          <form
+            id="payableForm"
+            onsubmit="event.preventDefault(); calculatePayable();"
+          >
+            <label for="monthlySalary">Monthly Salary (Rs.)</label>
+            <input
+              id="monthlySalary"
+              type="number"
+              step="0.01"
+              min="0"
+              placeholder="Enter monthly salary"
+            />
+
+            <div id="payableError" class="error" aria-live="polite"></div>
+
+            <div class="actions">
+              <button class="btn primary" type="submit">Calculate</button>
+              <button type="button" class="btn ghost" onclick="clearPayable()">
+                Reset
+              </button>
+            </div>
+
+            <div id="payableResult" class="result" style="display: none"></div>
+          </form>
+        </section>
+
+        <section id="income" class="card section" aria-labelledby="incomeTitle">
+          <h2 id="incomeTitle">Income Tax (Annual)</h2>
+          <form
+            id="incomeForm"
+            onsubmit="event.preventDefault(); calculateIncome();"
+          >
+            <label for="annualIncome">Annual Income (Rs.)</label>
+            <input
+              id="annualIncome"
+              type="number"
+              step="0.01"
+              min="0"
+              placeholder="Enter annual income"
+            />
+
+            <div id="incomeError" class="error" aria-live="polite"></div>
+
+            <div class="actions">
+              <button class="btn primary" type="submit">Calculate</button>
+              <button type="button" class="btn ghost" onclick="clearIncome()">
+                Reset
+              </button>
+            </div>
+
+            <div id="incomeResult" class="result" style="display: none"></div>
+          </form>
+        </section>
+
+        <section id="sscl" class="card section" aria-labelledby="ssclTitle">
+          <h2 id="ssclTitle">SSCL Tax</h2>
+          <form
+            id="ssclForm"
+            onsubmit="event.preventDefault(); calculateSSCL();"
+          >
+            <label for="ssclValue">Value (Rs.)</label>
+            <input
+              id="ssclValue"
+              type="number"
+              step="0.01"
+              min="0"
+              placeholder="Enter value"
+            />
+
+            <div id="ssclError" class="error" aria-live="polite"></div>
+
+            <div class="actions">
+              <button class="btn primary" type="submit">Calculate</button>
+              <button type="button" class="btn ghost" onclick="clearSSCL()">
+                Reset
+              </button>
+            </div>
+
+            <div id="ssclResult" class="result" style="display: none"></div>
+          </form>
+        </section>
+
+        <section
+          id="leasing"
+          class="card section"
+          aria-labelledby="leasingTitle"
+        >
+          <h2 id="leasingTitle">Leasing Calculations</h2>
+          <form
+            id="leasingForm"
+            onsubmit="event.preventDefault(); calculateLeasing();"
+          >
+            <label for="loanAmount">Loan Amount (A)</label>
+            <input
+              id="loanAmount"
+              type="number"
+              step="0.01"
+              min="0"
+              placeholder="Loan amount"
+            />
+
+            <label for="annualInterest">Annual Interest (%)</label>
+            <input
+              id="annualInterest"
+              type="number"
+              step="0.01"
+              min="0"
+              placeholder="Annual interest (e.g., 12)"
+            />
+
+            <label for="years">Years (≤ 5)</label>
+            <input
+              id="years"
+              type="number"
+              step="1"
+              min="1"
+              max="5"
+              placeholder="3, 4 or 5"
+            />
+
+            <div id="leasingError" class="error" aria-live="polite"></div>
+
+            <div class="actions">
+              <button class="btn primary" type="submit">
+                Calculate EMI Plans
+              </button>
+              <button type="button" class="btn ghost" onclick="clearLeasing()">
+                Reset
+              </button>
+            </div>
+
+            <hr class="sep" />
+
+            <h3>Reverse Calculation (monthly payment → max loan principal)</h3>
+
+            <label for="monthlyPayment">Monthly Payment</label>
+            <input
+              id="monthlyPayment"
+              type="number"
+              step="0.01"
+              min="0"
+              placeholder="Monthly payment"
+            />
+
+            <label for="revAnnualInterest">Annual Interest (%)</label>
+            <input
+              id="revAnnualInterest"
+              type="number"
+              step="0.01"
+              min="0"
+              placeholder="Annual interest"
+            />
+
+            <label for="revYears">Years (≤5)</label>
+            <input
+              id="revYears"
+              type="number"
+              step="1"
+              min="1"
+              max="5"
+              placeholder="3,4,5"
+            />
+
+            <div id="reverseError" class="error" aria-live="polite"></div>
+
+            <div class="actions">
+              <button
+                type="button"
+                class="btn primary"
+                onclick="calculateReverse()"
+              >
+                Calculate Max Loan
+              </button>
+            </div>
+
+            <div
+              id="leasingResult"
+              class="result"
+              style="display: none; margin-top: 8px"
+            ></div>
+            <div
+              id="reverseResult"
+              class="result"
+              style="display: none; margin-top: 8px"
+            ></div>
+          </form>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <div>
+          Built with HTML, CSS & JavaScript — includes validation, progressive
+          tax logic, leasing formulas and reset functions.
+        </div>
+        <div class="muted small">
+          Follow the project spec: withholding, payable, income, SSCL, leasing,
+          and reset functionality.
+        </div>
+      </footer>
+    </div>
+
+    <script src="assets/js/app.js"></script>
+  </body>
+</html>
